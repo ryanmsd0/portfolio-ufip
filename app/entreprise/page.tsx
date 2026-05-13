@@ -1,3 +1,4 @@
+import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import { entreprise } from "@/app/data/portfolioData";
 
@@ -20,11 +21,15 @@ export default function EntreprisePage() {
           <section className="animate-fade-in">
             <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-8">
               <div className="flex items-start gap-6 mb-6">
-                {/* Logo placeholder */}
-                <div className="w-20 h-20 bg-slate-700 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl font-bold text-amber-400">
-                    {entreprise.nom.charAt(0)}
-                  </span>
+                {/* Logo entreprise */}
+                <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center flex-shrink-0 p-3 border border-slate-700">
+                  <Image
+                    src={entreprise.logo}
+                    alt={`Logo ${entreprise.nom}`}
+                    width={80}
+                    height={80}
+                    className="object-contain w-full h-full"
+                  />
                 </div>
                 <div>
                   <h2 className="text-2xl font-bold text-white mb-2">
